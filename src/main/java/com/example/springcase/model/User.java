@@ -39,6 +39,12 @@ public class User {
     @Size(max = 100)
     private String fullName;
 
+    @Email
+    @NotBlank
+    @Size(max = 100)
+    @Column(unique = true, nullable = false)
+    private String email;
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
